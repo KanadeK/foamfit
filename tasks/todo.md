@@ -25,7 +25,7 @@
   - Verify: `uv run pytest tests/test_reports.py tests/test_verify.py -q`
   - Files: `src/foamfit/reports.py`, `src/foamfit/verify.py`, `tests/test_reports.py`, `tests/test_verify.py`
 
-- [ ] Task 6: Expose complete CLI flows and committed fixtures
+- [x] Task 6: Expose complete CLI flows and committed fixtures
   - Acceptance: validate/plan/verify/version have stable exits; valid, infeasible, invalid, and exhausted fixtures prove failure semantics and atomic output behavior.
   - Verify: `uv run pytest tests/test_cli.py tests/test_examples.py -q`
   - Files: `src/foamfit/cli.py`, `src/foamfit/__main__.py`, `tests/test_cli.py`, `tests/test_examples.py`, `examples/*.json`

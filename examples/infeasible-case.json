@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "name": "Infeasible case",
+  "case": {
+    "width_mm": 100,
+    "height_mm": 80,
+    "foam_depth_mm": 40,
+    "edge_margin_mm": 10,
+    "minimum_web_mm": 5,
+    "minimum_floor_mm": 10,
+    "grid_step_mm": 5,
+    "max_states": 10000
+  },
+  "items": [
+    {
+      "id": "oversized",
+      "label": "Oversized required tool",
+      "required": true,
+      "priority": 0,
+      "cut_depth_mm": 25,
+      "clearance_mm": 0,
+      "shape": {
+        "kind": "rectangle",
+        "width_mm": 100,
+        "height_mm": 50,
+        "allow_rotate": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "name": "Field recorder kit",
+  "case": {
+    "width_mm": 400,
+    "height_mm": 300,
+    "foam_depth_mm": 60,
+    "edge_margin_mm": 15,
+    "minimum_web_mm": 10,
+    "minimum_floor_mm": 20,
+    "grid_step_mm": 5,
+    "max_states": 500000
+  },
+  "items": [
+    {
+      "id": "recorder",
+      "label": "Field recorder",
+      "required": true,
+      "priority": 0,
+      "cut_depth_mm": 40,
+      "clearance_mm": 5,
+      "shape": {
+        "kind": "rectangle",
+        "width_mm": 150,
+        "height_mm": 90,
+        "allow_rotate": true
+      }
+    },
+    {
+      "id": "shotgun-mic",
+      "label": "Shotgun microphone",
+      "required": true,
+      "priority": 0,
+      "cut_depth_mm": 35,
+      "clearance_mm": 4,
+      "shape": {
+        "kind": "rectangle",
+        "width_mm": 220,
+        "height_mm": 35,
+        "allow_rotate": true
+      }
+    },
+    {
+      "id": "headphones",
+      "label": "Coiled headphones",
+      "required": false,
+      "priority": 8,
+      "cut_depth_mm": 38,
+      "clearance_mm": 5,
+      "shape": {
+        "kind": "circle",
+        "diameter_mm": 95
+      }
+    },
+    {
+      "id": "battery-pouch",
+      "label": "Battery pouch",
+      "required": false,
+      "priority": 5,
+      "cut_depth_mm": 30,
+      "clearance_mm": 4,
+      "shape": {
+        "kind": "rectangle",
+        "width_mm": 100,
+        "height_mm": 55,
+        "allow_rotate": true
+      }
+    }
+  ]
+}
