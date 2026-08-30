@@ -107,6 +107,15 @@ def test_overlapping_rectangles_have_zero_distance() -> None:
     assert shape_distance_mm(left, overlap) == d(0)
 
 
+def test_zero_web_allows_touching_but_never_internal_overlap() -> None:
+    left = PlacedRectangle("left", d(0), d(0), d(10), d(10), 0)
+    touching = PlacedRectangle("touching", d(10), d(0), d(10), d(10), 0)
+    overlapping = PlacedRectangle("overlap", d(9), d(0), d(10), d(10), 0)
+
+    assert shapes_clear(left, touching, d(0))
+    assert not shapes_clear(left, overlapping, d(0))
+
+
 def test_circle_distance_subtracts_both_radii() -> None:
     left = PlacedCircle("left", d(5), d(5), d(5))
     right = PlacedCircle("right", d(18), d(5), d(4))

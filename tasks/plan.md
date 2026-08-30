@@ -11,8 +11,9 @@ tested state.
 - Validated dataclasses are the sole runtime truth; raw dictionaries stop at
   the parser boundary.
 - Geometry is pure and independent from search, reporting, and CLI code.
-- The solver reports `optimal`, `infeasible`, or `search_exhausted`; it never
-  conflates an exhausted budget with proof of impossibility.
+- The solver reports `optimal`, `infeasible`, or `search_exhausted`; `optimal`
+  applies to item selection on the declared grid, while placement is the first
+  canonical complete layout. Exhaustion is never called impossibility.
 - The output directory is assembled in a sibling temporary directory and
   renamed only after all files render successfully.
 - `verify` recomputes validation, geometry, completeness, and ranking from the

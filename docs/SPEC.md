@@ -38,8 +38,9 @@ makerspaces, and tool owners preparing replacement foam.
 - Per-item clearance, cut depth, priority, and label.
 - Exact enumeration over the declared finite grid with deterministic ranking.
 - Objective order: place every required item; maximize optional priority;
-  maximize optional count; minimize occupied bounding-box area; choose the
-  lexicographically smallest placement as the final tie-break.
+  maximize optional count; choose the lexicographically smallest optional ID
+  set. For that optimal selection, emit the first complete layout under the
+  documented item/origin/rotation order.
 
 The model is not a protection or manufacturing certification. Dimensions and
 material behavior remain the user's responsibility.
@@ -145,7 +146,7 @@ Unexpected implementation failures remain visible as ordinary process errors.
 2. The SVG declares physical millimetre dimensions, includes a 100 mm
    calibration ruler, and labels every cutout with cut depth.
 3. The verifier rejects a moved placement, reduced margin, overlapping cutout,
-   missing item, or altered objective result.
+   missing item, non-canonical layout, or altered objective result.
 4. Infeasible, invalid, and state-limited examples return their documented
    exits and never leave a partial output directory.
 5. Full tests, branch coverage >=90%, Ruff, strict mypy, package build, wheel

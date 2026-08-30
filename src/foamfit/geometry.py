@@ -107,7 +107,25 @@ def shape_distance_mm(left: PlacedShape, right: PlacedShape) -> Decimal:
 def shapes_clear(left: PlacedShape, right: PlacedShape, minimum_web_mm: Decimal) -> bool:
     """Check that enough uncut foam remains between two cleared cutouts."""
 
-    return shape_distance_mm(left, right) >= minimum_web_mm
+    return not _interiors_overlap(left, right) and shape_distance_mm(left, right) >= minimum_web_mm
+
+
+def _interiors_overlap(left: PlacedShape, right: PlacedShape) -> bool:
+    if isinstance(left, PlacedRectangle) and isinstance(right, PlacedRectangle):
+        return max(left.x_mm, right.x_mm) < min(
+            left.x_mm + left.width_mm, right.x_mm + right.width_mm
+        ) and max(left.y_mm, right.y_mm) < min(
+            left.y_mm + left.height_mm, right.y_mm + right.height_mm
+        )
+    if isinstance(left, PlacedCircle) and isinstance(right, PlacedCircle):
+        return _hypot(
+            left.center_x_mm - right.center_x_mm,
+            left.center_y_mm - right.center_y_mm,
+        ) < (left.radius_mm + right.radius_mm)
+    if isinstance(left, PlacedRectangle) and isinstance(right, PlacedCircle):
+        return _point_rectangle_distance(right, left) < right.radius_mm
+    assert isinstance(left, PlacedCircle) and isinstance(right, PlacedRectangle)
+    return _point_rectangle_distance(left, right) < left.radius_mm
 
 
 def _rectangle_distance(left: PlacedRectangle, right: PlacedRectangle) -> Decimal:
@@ -121,11 +139,15 @@ def _rectangle_distance(left: PlacedRectangle, right: PlacedRectangle) -> Decima
 
 
 def _circle_rectangle_distance(circle: PlacedCircle, rectangle: PlacedRectangle) -> Decimal:
+    return max(Decimal(0), _point_rectangle_distance(circle, rectangle) - circle.radius_mm)
+
+
+def _point_rectangle_distance(circle: PlacedCircle, rectangle: PlacedRectangle) -> Decimal:
     right = rectangle.x_mm + rectangle.width_mm
     bottom = rectangle.y_mm + rectangle.height_mm
     gap_x = max(Decimal(0), rectangle.x_mm - circle.center_x_mm, circle.center_x_mm - right)
     gap_y = max(Decimal(0), rectangle.y_mm - circle.center_y_mm, circle.center_y_mm - bottom)
-    return max(Decimal(0), _hypot(gap_x, gap_y) - circle.radius_mm)
+    return _hypot(gap_x, gap_y)
 
 
 def _hypot(x_mm: Decimal, y_mm: Decimal) -> Decimal:

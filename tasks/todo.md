@@ -15,7 +15,7 @@
   - Verify: `uv run pytest tests/test_geometry.py -q`
   - Files: `src/foamfit/geometry.py`, `tests/test_geometry.py`
 
-- [ ] Task 4: Implement deterministic bounded placement
+- [x] Task 4: Implement deterministic bounded placement
   - Acceptance: required placement, optional ranking, rotations, infeasibility, exhaustion, and tie-breaks match a small independent oracle.
   - Verify: `uv run pytest tests/test_solver.py -q`
   - Files: `src/foamfit/solver.py`, `tests/test_solver.py`, `tests/oracle.py`
