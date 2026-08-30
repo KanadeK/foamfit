@@ -35,7 +35,7 @@
   - Verify: all documented commands are exercised by `scripts/check.py`.
   - Files: `README.md`, `docs/input-format.md`, `docs/algorithm.md`, `docs/repair.md`, `CONTRIBUTING.md`
 
-- [ ] Task 8: Automate CI and release-equivalent packaging
+- [x] Task 8: Automate CI and release-equivalent packaging
   - Acceptance: cross-platform CI gates lint/types/tests/build; local check creates wheel, sdist, pyz, and demo archive and validates clean installs.
   - Verify: `uv run python scripts/check.py`
   - Files: `.github/workflows/ci.yml`, `.github/workflows/release.yml`, `scripts/check.py`, `scripts/package_release.py`, `uv.lock`
