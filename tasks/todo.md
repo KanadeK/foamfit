@@ -20,7 +20,7 @@
   - Verify: `uv run pytest tests/test_solver.py -q`
   - Files: `src/foamfit/solver.py`, `tests/test_solver.py`, `tests/oracle.py`
 
-- [ ] Task 5: Render and independently verify a plan receipt
+- [x] Task 5: Render and independently verify a plan receipt
   - Acceptance: five deterministic artifacts render; tampering and incomplete placements fail verification.
   - Verify: `uv run pytest tests/test_reports.py tests/test_verify.py -q`
   - Files: `src/foamfit/reports.py`, `src/foamfit/verify.py`, `tests/test_reports.py`, `tests/test_verify.py`
