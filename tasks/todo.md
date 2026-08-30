@@ -40,7 +40,7 @@
   - Verify: `uv run python scripts/check.py`
   - Files: `.github/workflows/ci.yml`, `.github/workflows/release.yml`, `scripts/check.py`, `scripts/package_release.py`, `uv.lock`
 
-- [ ] Task 9: Review and publish the exact tested commit
+- [x] Task 9: Review and publish the exact tested commit
   - Acceptance: five-axis review has no required findings; exact paths are committed; author/contributor checks pass; public CI and v0.1.0 Release are green and verified; Gmail is sent only afterward.
   - Verify: public repository, workflow, release assets, installed artifact, and sent Gmail message all have recorded evidence.
   - Files: repository and release metadata only
