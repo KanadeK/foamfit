@@ -48,7 +48,7 @@ Checkpoint: all user flows work end to end with no partial failure output.
 
 | Risk | Impact | Mitigation |
 | --- | --- | --- |
-| Search explosion | High | Small public limits, deterministic ordering, state limit, honest `search_exhausted`. |
+| Search explosion | High | Bounded dimensions/grid precision, lazy candidate generation, state limit, honest `search_exhausted`. |
 | Floating-point boundary errors | High | Parse finite decimals and keep `Decimal` through geometry and reports. |
 | SVG printed at the wrong scale | High | Physical `mm` width/height, viewBox parity, 100 mm ruler, explicit print-at-100% warning. |
 | Partial reports look successful | High | Render in a temporary sibling and publish atomically only after every file succeeds. |

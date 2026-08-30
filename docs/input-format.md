@@ -19,12 +19,12 @@ and converted to exact decimal values.
 
 | Field | Rule |
 | --- | --- |
-| `width_mm`, `height_mm` | Greater than zero. |
+| `width_mm`, `height_mm` | Greater than zero and at most 10,000. |
 | `foam_depth_mm` | Greater than zero and at most 500. |
 | `edge_margin_mm` | At least zero; twice the margin must be less than both case dimensions. |
 | `minimum_web_mm` | At least zero. Touching is allowed only when this is zero; internal overlap is never allowed. |
 | `minimum_floor_mm` | At least zero and less than `foam_depth_mm`. |
-| `grid_step_mm` | Greater than zero and at most 50. |
+| `grid_step_mm` | From 0.1 through 50. |
 | `max_states` | Integer from 1 through 2,000,000. |
 
 `max_states` bounds candidate attempts across the complete solve. Reaching it

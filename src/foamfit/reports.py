@@ -111,26 +111,24 @@ def _placement_receipt(shape: PlacedShape, item: ItemSpec) -> dict[str, object]:
 def _render_csv(scenario: Scenario, result: SolveResult) -> str:
     output = io.StringIO(newline="")
     writer = csv.writer(output, lineterminator="\n")
-    writer.writerow(
-        (
-            "item_id",
-            "label",
-            "shape",
-            "x_mm",
-            "y_mm",
-            "width_mm",
-            "height_mm",
-            "rotation_deg",
-            "cut_depth_mm",
-            "clearance_mm",
-        )
+    columns = (
+        "item_id",
+        "label",
+        "shape",
+        "x_mm",
+        "y_mm",
+        "width_mm",
+        "height_mm",
+        "rotation_deg",
+        "cut_depth_mm",
+        "clearance_mm",
     )
+    writer.writerow(columns)
     items = {item.id: item for item in scenario.items}
     for shape in result.placements:
         receipt = _placement_receipt(shape, items[shape.item_id])
-        writer.writerow(
-            tuple(receipt[column] for column in receipt if column not in {"required", "priority"})
-        )
+        receipt["label"] = _spreadsheet_text(items[shape.item_id].label)
+        writer.writerow(tuple(receipt[column] for column in columns))
     return output.getvalue()
 
 
@@ -190,14 +188,14 @@ def _render_markdown(scenario: Scenario, result: SolveResult) -> str:
     for shape in result.placements:
         item = items[shape.item_id]
         left, top, right, bottom = bounds(shape)
-        label = item.label.replace("|", "\\|").replace("\r", " ").replace("\n", " ")
+        label = _markdown_text(item.label)
         rows.append(
             f"| `{item.id}` | {label} | {_number(left)} | {_number(top)} | "
             f"{_number(right - left)} x {_number(bottom - top)} | "
             f"{_number(item.cut_depth_mm)} |"
         )
     return (
-        f"# {scenario.name}\n\n"
+        f"# {_markdown_text(scenario.name)}\n\n"
         f"Status: **optimal** · explored states: {result.explored_states} · "
         f"optional priority: {result.selected_priority}\n\n"
         "| ID | Label | X mm | Y mm | Planned size mm | Cut depth mm |\n"
@@ -224,3 +222,14 @@ def _render_html(scenario: Scenario, result: SolveResult, svg: str) -> str:
 def _number(value: Decimal) -> str:
     text = format(value, "f")
     return text.rstrip("0").rstrip(".") if "." in text else text
+
+
+def _spreadsheet_text(value: str) -> str:
+    return f"'{value}" if value.lstrip().startswith(("=", "+", "-", "@")) else value
+
+
+def _markdown_text(value: str) -> str:
+    text = html.escape(value.replace("\r", " ").replace("\n", " "), quote=False)
+    for character in "\\`*_{}[]()#+-.!|":
+        text = text.replace(character, f"\\{character}")
+    return text

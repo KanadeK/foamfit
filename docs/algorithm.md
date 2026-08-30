@@ -17,10 +17,12 @@ compactness score in v0.1.
 
 ## Placement order
 
-For one selected set, FoamFit precomputes all in-bounds placements on the case
-grid. It places items by fewest candidates, then largest clearance-expanded
-bounding-box area, then item ID. Candidate origins are tried by top-to-bottom
-`y`, left-to-right `x`, and unrotated before 90-degree rotation.
+For one selected set, FoamFit counts in-bounds placements without storing them.
+It places items by fewest candidates, then largest clearance-expanded
+bounding-box area, then item ID. Candidate origins are generated lazily by
+top-to-bottom `y`, left-to-right `x`, and unrotated before 90-degree rotation.
+This keeps memory bounded independently of grid size; every generated search
+attempt remains subject to `max_states`.
 
 Depth-first search rejects candidates that overlap internally or leave less
 than `minimum_web_mm` between boundaries. Edge margins and clearance-expanded

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 import json
 from dataclasses import replace
 from pathlib import Path
@@ -69,6 +70,9 @@ def test_write_plan_emits_five_deterministic_escaped_artifacts(tmp_path: Path) -
     html = (first / "report.html").read_text(encoding="utf-8")
     assert "<script" not in html.lower()
     assert "Recorder &lt;Main&gt; &amp; mic" in html
+    markdown = (first / "plan.md").read_text(encoding="utf-8")
+    assert "Recorder &lt;Main&gt; &amp; mic" in markdown
+    assert "Recorder <Main> & mic" not in markdown
 
 
 def test_write_plan_refuses_to_replace_an_existing_directory(tmp_path: Path) -> None:
@@ -93,3 +97,19 @@ def test_write_plan_requires_an_optimal_result(tmp_path: Path) -> None:
         write_plan(fixture, result, tmp_path / "plan")
 
     assert not (tmp_path / "plan").exists()
+
+
+def test_csv_neutralizes_spreadsheet_formula_labels(tmp_path: Path) -> None:
+    fixture = scenario(
+        replace(
+            rect_item("formula", width=20, height=20, required=True),
+            label='=HYPERLINK("https://example.invalid","open")',
+        )
+    )
+    result = solve(fixture)
+
+    write_plan(fixture, result, tmp_path / "plan")
+    with (tmp_path / "plan" / "cut-list.csv").open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+
+    assert rows[0]["label"].startswith("'=HYPERLINK")

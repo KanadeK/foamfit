@@ -129,8 +129,12 @@ def _parse_case(raw: object) -> CaseSpec:
         "max_states",
     }
     _keys(data, fields, path)
-    width = _bounded_decimal(data["width_mm"], f"{path}.width_mm", low=Decimal("0"))
-    height = _bounded_decimal(data["height_mm"], f"{path}.height_mm", low=Decimal("0"))
+    width = _bounded_decimal(
+        data["width_mm"], f"{path}.width_mm", low=Decimal("0"), high=Decimal("10000")
+    )
+    height = _bounded_decimal(
+        data["height_mm"], f"{path}.height_mm", low=Decimal("0"), high=Decimal("10000")
+    )
     depth = _bounded_decimal(
         data["foam_depth_mm"], f"{path}.foam_depth_mm", low=Decimal("0"), high=Decimal("500")
     )
@@ -147,7 +151,11 @@ def _parse_case(raw: object) -> CaseSpec:
         inclusive_low=True,
     )
     grid = _bounded_decimal(
-        data["grid_step_mm"], f"{path}.grid_step_mm", low=Decimal("0"), high=Decimal("50")
+        data["grid_step_mm"],
+        f"{path}.grid_step_mm",
+        low=Decimal("0.1"),
+        high=Decimal("50"),
+        inclusive_low=True,
     )
     max_states = _integer(data["max_states"], f"{path}.max_states")
     if not 1 <= max_states <= MAX_STATES:

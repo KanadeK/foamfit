@@ -103,7 +103,9 @@ def test_unknown_fields_fail_with_exact_path(
     ("path", "value", "message"),
     [
         (("case", "width_mm"), True, "case.width_mm: expected a finite number"),
-        (("case", "grid_step_mm"), 0, "case.grid_step_mm: must be greater than 0"),
+        (("case", "width_mm"), 10_001, "case.width_mm: must be at most 10000"),
+        (("case", "grid_step_mm"), 0, "case.grid_step_mm: must be at least 0.1"),
+        (("case", "grid_step_mm"), "0.01", "case.grid_step_mm: must be at least 0.1"),
         (("case", "max_states"), 2.5, "case.max_states: expected an integer"),
         (("items", 0, "priority"), -1, "items[0].priority: must be at least 0"),
         (("items", 0, "required"), 1, "items[0].required: expected a boolean"),

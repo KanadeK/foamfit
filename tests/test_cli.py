@@ -115,3 +115,18 @@ def test_existing_output_is_not_modified(
     assert result == 2
     assert "already exists" in captured.err
     assert marker.read_text(encoding="utf-8") == "keep"
+
+
+def test_missing_receipt_is_a_file_boundary_exit(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    result = main(
+        [
+            "verify",
+            str(EXAMPLES / "field-recorder-kit.json"),
+            str(tmp_path / "missing.json"),
+        ]
+    )
+
+    assert result == 2
+    assert "cannot read" in capsys.readouterr().err

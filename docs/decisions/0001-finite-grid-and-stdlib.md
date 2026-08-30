@@ -14,9 +14,11 @@ Use a declared millimetre grid and bounded deterministic enumeration. A result
 is selection-optimal only within that finite model: all required items, then
 optional priority, count, and optional-ID tie-break. The spatial plan is the
 first complete placement in a documented canonical order, not a claim of
-minimum occupied area. Use Python dataclasses, `Decimal`, JSON, CSV, XML/SVG
-text generation, and `html` escaping from the standard library. Development
-dependencies do not enter the installed runtime.
+minimum occupied area. Candidate counts are computed without materializing the
+grid, and placements are generated lazily so `max_states` bounds real search
+work before memory can scale with the grid. Use Python dataclasses, `Decimal`,
+JSON, CSV, XML/SVG text generation, and `html` escaping from the standard
+library. Development dependencies do not enter the installed runtime.
 
 ## Consequences
 

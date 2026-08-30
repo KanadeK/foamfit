@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 from dataclasses import dataclass
 from decimal import Decimal
 from enum import StrEnum
@@ -10,7 +11,6 @@ from itertools import combinations
 from foamfit.geometry import (
     PlacedShape,
     bounds,
-    inside_case,
     place_item,
     shapes_clear,
 )
@@ -51,7 +51,7 @@ class _BudgetExhausted(Exception):
 def solve(scenario: Scenario) -> SolveResult:
     """Choose the best feasible optional set and its canonical complete layout."""
 
-    candidates = {item.id: _candidates(scenario, item) for item in scenario.items}
+    candidate_counts = {item.id: _candidate_count(scenario, item) for item in scenario.items}
     required = tuple(item for item in scenario.items if item.required)
     optional = tuple(
         sorted((item for item in scenario.items if not item.required), key=lambda x: x.id)
@@ -61,7 +61,7 @@ def solve(scenario: Scenario) -> SolveResult:
     for selected_optional in _optional_selections(optional):
         selected = (*required, *selected_optional)
         try:
-            placements = _find_placement(scenario, selected, candidates, budget)
+            placements = _find_placement(scenario, selected, candidate_counts, budget)
         except _BudgetExhausted:
             return SolveResult(
                 status=SolveStatus.SEARCH_EXHAUSTED,
@@ -118,16 +118,16 @@ def _optional_selections(optional: tuple[ItemSpec, ...]) -> tuple[tuple[ItemSpec
 def _find_placement(
     scenario: Scenario,
     selected: tuple[ItemSpec, ...],
-    candidates: dict[str, tuple[PlacedShape, ...]],
+    candidate_counts: dict[str, int],
     budget: _SearchBudget,
 ) -> tuple[PlacedShape, ...] | None:
-    if any(not candidates[item.id] for item in selected):
+    if any(candidate_counts[item.id] == 0 for item in selected):
         return None
     ordered = tuple(
         sorted(
             selected,
             key=lambda item: (
-                len(candidates[item.id]),
+                candidate_counts[item.id],
                 -_item_area(item),
                 item.id,
             ),
@@ -139,7 +139,7 @@ def _find_placement(
         if index == len(ordered):
             return tuple(placed)
         item = ordered[index]
-        for candidate in candidates[item.id]:
+        for candidate in _candidates(scenario, item):
             budget.consume()
             if all(
                 shapes_clear(candidate, existing, scenario.case.minimum_web_mm)
@@ -155,32 +155,61 @@ def _find_placement(
     return search(0)
 
 
-def _candidates(scenario: Scenario, item: ItemSpec) -> tuple[PlacedShape, ...]:
-    case = scenario.case
-    rotations = (
-        (False, True)
-        if isinstance(item.shape, RectangleSpec) and item.shape.allow_rotate
-        else (False,)
+def _candidate_count(scenario: Scenario, item: ItemSpec) -> int:
+    return sum(
+        _grid_count(scenario.case.edge_margin_mm, max_x, scenario.case.grid_step_mm)
+        * _grid_count(scenario.case.edge_margin_mm, max_y, scenario.case.grid_step_mm)
+        for _, max_x, max_y in _candidate_limits(scenario, item)
     )
-    candidates: list[PlacedShape] = []
-    seen: set[PlacedShape] = set()
-    for y_mm in _grid(case.edge_margin_mm, case.height_mm, case.grid_step_mm):
-        for x_mm in _grid(case.edge_margin_mm, case.width_mm, case.grid_step_mm):
-            for rotated in rotations:
-                placed = place_item(item, x_mm, y_mm, rotated=rotated)
-                if inside_case(placed, case) and placed not in seen:
-                    candidates.append(placed)
-                    seen.add(placed)
-    return tuple(candidates)
 
 
-def _grid(start: Decimal, stop: Decimal, step: Decimal) -> tuple[Decimal, ...]:
-    values: list[Decimal] = []
+def _candidate_limits(
+    scenario: Scenario, item: ItemSpec
+) -> tuple[tuple[bool, Decimal, Decimal], ...]:
+    case = scenario.case
+    limits = []
+    for rotated in _rotations(item):
+        shape = place_item(item, case.edge_margin_mm, case.edge_margin_mm, rotated=rotated)
+        left, top, right, bottom = bounds(shape)
+        limits.append(
+            (
+                rotated,
+                case.width_mm - case.edge_margin_mm - (right - left),
+                case.height_mm - case.edge_margin_mm - (bottom - top),
+            )
+        )
+    return tuple(limits)
+
+
+def _candidates(scenario: Scenario, item: ItemSpec) -> Iterator[PlacedShape]:
+    case = scenario.case
+    limits = _candidate_limits(scenario, item)
+    furthest_x = max(max_x for _, max_x, _ in limits)
+    furthest_y = max(max_y for _, _, max_y in limits)
+    for y_mm in _grid(case.edge_margin_mm, furthest_y, case.grid_step_mm):
+        for x_mm in _grid(case.edge_margin_mm, furthest_x, case.grid_step_mm):
+            for rotated, max_x, max_y in limits:
+                if x_mm <= max_x and y_mm <= max_y:
+                    yield place_item(item, x_mm, y_mm, rotated=rotated)
+
+
+def _rotations(item: ItemSpec) -> tuple[bool, ...]:
+    if isinstance(item.shape, RectangleSpec) and item.shape.allow_rotate:
+        return (False, True)
+    return (False,)
+
+
+def _grid_count(start: Decimal, stop: Decimal, step: Decimal) -> int:
+    if stop < start:
+        return 0
+    return int((stop - start) // step) + 1
+
+
+def _grid(start: Decimal, stop: Decimal, step: Decimal) -> Iterator[Decimal]:
     value = start
     while value <= stop:
-        values.append(value)
+        yield value
         value += step
-    return tuple(values)
 
 
 def _item_area(item: ItemSpec) -> Decimal:

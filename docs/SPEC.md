@@ -30,8 +30,8 @@ makerspaces, and tool owners preparing replacement foam.
 ## Supported model
 
 - One rectangular case interior per scenario.
-- Case width, height, total foam depth, edge margin, minimum web, minimum
-  residual floor, grid step, and state limit.
+- Case width and height up to 10,000 mm, total foam depth, edge margin, minimum
+  web, minimum residual floor, grid step from 0.1 through 50 mm, and state limit.
 - Required and optional items.
 - Rectangle cutouts with optional 90-degree rotation.
 - Circle cutouts.
@@ -97,7 +97,7 @@ at user-input boundaries.
 
 ```python
 def shapes_clear(left: PlacedShape, right: PlacedShape, minimum_web_mm: Decimal) -> bool:
-    return shape_distance_mm(left, right) >= minimum_web_mm
+    return not _interiors_overlap(left, right) and shape_distance_mm(left, right) >= minimum_web_mm
 ```
 
 Names describe domain concepts. Production code must not swallow unexpected

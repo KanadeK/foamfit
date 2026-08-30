@@ -11,3 +11,7 @@ class OutputError(ValueError):
 
 class VerificationError(ValueError):
     """Raised when a saved plan is not the canonical plan for its scenario."""
+
+
+class ReceiptReadError(ValueError):
+    """Raised when the receipt path cannot be read as a file boundary."""

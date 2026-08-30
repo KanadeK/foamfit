@@ -8,7 +8,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from foamfit import __version__
-from foamfit.errors import OutputError, ScenarioError, VerificationError
+from foamfit.errors import OutputError, ReceiptReadError, ScenarioError, VerificationError
 from foamfit.model import load_scenario
 from foamfit.reports import write_plan
 from foamfit.solver import SolveStatus, solve
@@ -47,7 +47,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"({result.explored_states} states)"
         )
         return 0
-    except (ScenarioError, OutputError) as error:
+    except (ScenarioError, OutputError, ReceiptReadError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
     except VerificationError as error:

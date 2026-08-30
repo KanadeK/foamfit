@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from foamfit.errors import VerificationError
+from foamfit.errors import ReceiptReadError, VerificationError
 from foamfit.model import Scenario
 from foamfit.reports import write_plan
 from foamfit.solver import SolveStatus, solve
@@ -65,6 +65,13 @@ def test_verify_rejects_invalid_json(tmp_path: Path) -> None:
 
     with pytest.raises(VerificationError, match="invalid JSON"):
         verify_plan(fixture, receipt)
+
+
+def test_verify_distinguishes_an_unreadable_receipt_boundary(tmp_path: Path) -> None:
+    fixture = scenario(rect_item("base", width=20, height=20, required=True))
+
+    with pytest.raises(ReceiptReadError, match="cannot read"):
+        verify_plan(fixture, tmp_path / "missing.json")
 
 
 def test_verify_rejects_a_scenario_without_an_optimal_plan(tmp_path: Path) -> None:
