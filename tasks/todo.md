@@ -30,7 +30,7 @@
   - Verify: `uv run pytest tests/test_cli.py tests/test_examples.py -q`
   - Files: `src/foamfit/cli.py`, `src/foamfit/__main__.py`, `tests/test_cli.py`, `tests/test_examples.py`, `examples/*.json`
 
-- [ ] Task 7: Complete contributor and user documentation
+- [x] Task 7: Complete contributor and user documentation
   - Acceptance: README quick start, full input contract, algorithm limits, repair flow, contributing, security, changelog, and license are complete.
   - Verify: all documented commands are exercised by `scripts/check.py`.
   - Files: `README.md`, `docs/input-format.md`, `docs/algorithm.md`, `docs/repair.md`, `CONTRIBUTING.md`
