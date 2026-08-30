@@ -10,7 +10,7 @@
   - Verify: `uv run pytest tests/test_model.py -q`
   - Files: `src/foamfit/model.py`, `src/foamfit/errors.py`, `tests/test_model.py`, `examples/invalid-depth.json`
 
-- [ ] Task 3: Implement shape bounds and minimum-web geometry
+- [x] Task 3: Implement shape bounds and minimum-web geometry
   - Acceptance: rectangle/rectangle, circle/circle, and mixed distances handle touching and boundary cases exactly.
   - Verify: `uv run pytest tests/test_geometry.py -q`
   - Files: `src/foamfit/geometry.py`, `tests/test_geometry.py`
