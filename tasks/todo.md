@@ -5,7 +5,7 @@
   - Verify: `uv run pytest tests/test_model.py -q` begins red, then passes.
   - Files: `pyproject.toml`, `src/foamfit/__init__.py`, `tests/test_model.py`, `.gitignore`
 
-- [ ] Task 2: Parse and validate the complete scenario contract
+- [x] Task 2: Parse and validate the complete scenario contract
   - Acceptance: valid dataclasses are produced; invalid types, ranges, IDs, shapes, depths, and limits fail with field paths.
   - Verify: `uv run pytest tests/test_model.py -q`
   - Files: `src/foamfit/model.py`, `src/foamfit/errors.py`, `tests/test_model.py`, `examples/invalid-depth.json`

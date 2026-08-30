@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "name": "Invalid through-cut example",
+  "case": {
+    "width_mm": 300,
+    "height_mm": 200,
+    "foam_depth_mm": 60,
+    "edge_margin_mm": 15,
+    "minimum_web_mm": 12,
+    "minimum_floor_mm": 10,
+    "grid_step_mm": 5,
+    "max_states": 10000
+  },
+  "items": [
+    {
+      "id": "recorder",
+      "label": "Recorder",
+      "required": true,
+      "priority": 0,
+      "cut_depth_mm": 55,
+      "clearance_mm": 3,
+      "shape": {
+        "kind": "rectangle",
+        "width_mm": 160,
+        "height_mm": 110,
+        "allow_rotate": true
+      }
+    }
+  ]
+}
