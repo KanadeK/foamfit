@@ -1,6 +1,6 @@
 # FoamFit v0.1.0 task list
 
-- [ ] Task 1: Initialize package and behavior-first test harness
+- [x] Task 1: Initialize package and behavior-first test harness
   - Acceptance: package version imports; focused test command runs.
   - Verify: `uv run pytest tests/test_model.py -q` begins red, then passes.
   - Files: `pyproject.toml`, `src/foamfit/__init__.py`, `tests/test_model.py`, `.gitignore`
